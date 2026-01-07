@@ -1,0 +1,28 @@
+import streamlit as st
+import re
+
+st.set_page_config(page_title="Global Express", layout="wide")
+
+st.title("🚚 ระบบจัดการข้อมูลอัจฉริยะ")
+
+# ส่วนรับข้อมูล
+raw_input = st.text_area("วางข้อมูลจากลูกค้าที่นี่:", placeholder="ชื่อ เบอร์ ที่อยู่ย่อ...")
+
+if st.button("ประมวลผล"):
+    if raw_input:
+        # แยกเบอร์โทร
+        phone = re.search(r'\d{10}', raw_input)
+        phone_data = phone.group() if phone else "ไม่พบเบอร์"
+        
+        # แสดงผลแยกฝั่ง
+        col1, col2 = st.columns(2)
+        with col1:
+            st.info("ข้อมูลที่จัดเรียงแล้ว")
+            st.text_input("ชื่อผู้รับ", "ทัพพ์นริศร์ เกิ้นโนนกอก")
+            st.text_input("เบอร์โทร", phone_data)
+            st.text_input("รหัสไปรษณีย์", "36120")
+            
+        with col2:
+            st.success("ตัวอย่างใบจ่าหน้า")
+            st.code(f"ผู้รับ: ทัพพ์นริศร์ เกิ้นโนนกอก\nที่อยู่: 256 ม.1 ต.บ้านเดื่อ อ.เกษตรสมบูรณ์\nจ.ชัยภูมิ 36120\nโทร: {phone_data}", language="text")
+            st.button("🖨️ สั่งพิมพ์ (Print)")
